@@ -10,7 +10,7 @@ from src.eval.harness import *
 from src.eval.judge import *
 from src.eval.kpi import *
 from src.eval.init_results_db import *
-from run_eval import _render_report
+from WeekByWeek.Week11.run_eval import _render_report
 
 golden_path = Path(__file__).resolve().parent / "golden_set" / "capstone_v1.jsonl"
 

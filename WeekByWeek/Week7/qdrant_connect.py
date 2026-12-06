@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 from qdrant_client.http.models import VectorParams, Distance
 from qdrant_client import QdrantClient
-from day1_embeddingSpace import embed_batch
+from WeekByWeek.Week7.day1_embeddingSpace import embed_batch
 from data import documents
 load_dotenv()
 

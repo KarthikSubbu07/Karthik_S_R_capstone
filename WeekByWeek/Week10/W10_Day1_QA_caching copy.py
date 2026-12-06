@@ -20,7 +20,7 @@ qdrant = QdrantClient(url=os.environ["QDRANT_URL"], api_key=os.environ["QDRANT_A
 # Add cwd to path so we can import wk10_pipeline
 sys.path.insert(0, str(Path.cwd()))
 
-from wk10_pipeline import (
+from WeekByWeek.Week10.wk10_pipeline import (
     load_acme_corpus, load_test_queries,
     build_rag_prompt, count_tokens,
     cache_init, cache_put, cache_lookup, cache_clear, cache_key,

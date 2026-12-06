@@ -583,4 +583,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    # main()
+    print(answer("What machine was Victor Hatherley asked to inspect, and what was it secretly being used for?"))

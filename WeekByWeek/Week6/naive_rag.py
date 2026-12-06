@@ -3,8 +3,8 @@ import os, re
 import numpy as np
 from openai import OpenAI
 from dotenv import load_dotenv, main
-from corpus import documents
-from test_questions import TEST_QUESTIONS
+from WeekByWeek.Week6.corpus import documents
+from WeekByWeek.Week6.test_questions import TEST_QUESTIONS
 
 load_dotenv()
 assert "OPENAI_API_KEY" in os.environ, "Please set the OPENAI_API_KEY environment variable."
@@ -141,15 +141,7 @@ def cost_usd(result: dict, chat_model: str = CHAT_MODEL) -> float:
     )
 
 
-if __name__ == "__main__":   
-    CORPUS = documents
-    ## Step 1: 3 pairs of index
-    small = build_index(chunk_documents(CORPUS, size=300, overlap=30))
-    medium = build_index(chunk_documents(CORPUS, size=500, overlap=50))
-    large = build_index(chunk_documents(CORPUS, size=800, overlap=80))
-    
-    
-                                        
+if __name__ == "__main__":                                        
         # print(f"Embedded {len(vectors)} chunks.")
         # print(f"Each embedding shape: {len(vectors[0])} dimensions")
         # print(f"\nFirst 8 dims of chunk 0 ({all_chunks[0]['chunk_id']}):")

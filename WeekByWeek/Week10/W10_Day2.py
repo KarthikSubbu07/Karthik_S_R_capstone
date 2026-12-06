@@ -18,7 +18,7 @@ from qdrant_client.models import (
 import truststore
 truststore.inject_into_ssl()
 
-from wk10_pipeline import (
+from WeekByWeek.Week10.wk10_pipeline import (
     load_acme_corpus, load_test_queries,
     make_live_filter, make_broken_filter,
     cache_init, cache_clear, cache_put, cache_lookup,
@@ -36,7 +36,7 @@ openai_client = OpenAI()
 qdrant = QdrantClient(url=os.environ["QDRANT_URL"], api_key=os.environ["QDRANT_API_KEY"])
 COLLECTION = "wk10_day2_acme"
 
-from wk10_pipeline import (
+from WeekByWeek.Week10.wk10_pipeline import (
     load_acme_corpus, load_test_queries,
     build_rag_prompt, count_tokens,
     cache_init, cache_put, cache_lookup, cache_clear, cache_key,

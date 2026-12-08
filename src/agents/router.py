@@ -27,8 +27,6 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 from tools.base import Tool
-
-from tools.base import Tool
 import json
 
 @dataclass

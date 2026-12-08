@@ -28,7 +28,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from scripts.selection_accuracy import evaluate_selection, format_table, load_set
-from src.agents.tools.calculate import CalculateTool
 from src.agents.three_tool_agent import build_agent, default_tools
 from src.agents.tools.search_web import SearchWebTool
 from src.agents.tools.query_sql import QuerySqlTool

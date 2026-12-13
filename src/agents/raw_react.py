@@ -103,7 +103,7 @@ class ReActAgent:
         for i in range (self.max_iterations):
             result.iterations = i+1
             resp = self.llm.complete(messages, list(self.by_name.values()))
-            if resp.kind == "final":
+            if resp.kind == "final_answer":
                 result.answer = resp.content or ""
                 result.stop_reason = "final"
                 return result
@@ -129,11 +129,12 @@ class ReActAgent:
                         }]
                 }
             )
-            # Max Iteration gaurd ifred
-            result.stop_reason = "max_iterations"
-            result.answer = ("(stopped after the maximum number of steps — I couldn't reach a "
-                         "final answer safely.)")
-            return result
+            messages.append({"role": "tool", "tool_call_id": call_id, "content": obs})
+        # Max Iteration gaurd if reached
+        result.stop_reason = "max_iterations"
+        result.answer = ("(stopped after the maximum number of steps — I couldn't reach a "
+                        "final answer safely.)")
+        return result
         
 def default_tools(offline: bool = True) -> list[Tool]:
     return [SearchWebTool(offline=offline), QuerySqlTool(), CalculateTool(), SendEmailTool()]
@@ -142,6 +143,7 @@ def build_agent(offline: bool = True, use_llm: bool = False,
                 hardened: bool = True, max_iterations: int = 5) -> ReActAgent:
     tools = default_tools(offline=offline)
     if use_llm:
+        print("This")
         llm = OpenAILLM()  # Replace with actual LLM initialization
     else:
         llm = MockLLM()  # Replace with actual mock LLM initialization
